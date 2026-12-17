@@ -72,11 +72,16 @@ IF([Date de référence] >= DATE(2018, 12, 31),
 │   └── construire_pbip.py   # assemble et valide le projet PBIP
 ├── NovaRH.SemanticModel/    # modèle (TMDL)
 ├── NovaRH.Report/           # rapport (PBIR)
-├── NovaRH.pbip              # à ouvrir dans Power BI Desktop
+├── NovaRH.pbix              # rapport prêt à ouvrir (données incluses)
+├── NovaRH.pbip              # projet source (format Git) à ouvrir dans Power BI Desktop
 ├── captures/                # captures des pages
 ├── schemas/                 # schémas JSON officiels pour la validation
 └── docs/                    # portfolio (GitHub Pages)
 ```
+
+## Ouvrir le rapport
+
+📥 **[Télécharger NovaRH.pbix](https://github.com/frederic-agbodjete/novarh-people-analytics/raw/main/NovaRH.pbix)** (1,2 Mo) puis l'ouvrir dans Power BI Desktop : les données sont incluses, aucune configuration n'est nécessaire.
 
 ## Reproduire le projet
 
