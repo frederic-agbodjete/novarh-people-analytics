@@ -2,7 +2,7 @@
 
 **De la donnée brute à la décision RH.** Un projet complet, du script Python qui génère les données jusqu'au rapport Power BI de 7 pages.
 
-🌐 **Portfolio interactif :** https://fructueu.github.io/projets/novarh/
+🌐 **Portfolio interactif :** https://frederic-agbodjete.github.io/projets/novarh/
 
 ![Vue d'ensemble du rapport](captures/1_synthese.png)
 
