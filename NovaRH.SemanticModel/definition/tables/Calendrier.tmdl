@@ -1,0 +1,93 @@
+table Calendrier
+	lineageTag: 3eeb0c88-d62e-5e41-84e3-22956e929e9e
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: b053be39-51b5-5e6e-84c4-aa2cb5b01728
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: ffb49a33-4a6a-50cc-be22-25a52275b158
+		summarizeBy: none
+		sourceColumn: [Année]
+
+		annotation SummarizationSetBy = User
+
+	column NumMois
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7d09d894-086f-5729-8980-7567e7c9c8f6
+		summarizeBy: none
+		sourceColumn: [NumMois]
+
+		annotation SummarizationSetBy = User
+
+	column Mois
+		dataType: string
+		lineageTag: 0f041f09-d576-54fa-a722-128425640077
+		summarizeBy: none
+		sourceColumn: [Mois]
+		sortByColumn: NumMois
+
+		annotation SummarizationSetBy = User
+
+	column CleAnneeMois
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e685c337-f0f2-5e59-82e8-df522c1d298b
+		summarizeBy: none
+		sourceColumn: [CleAnneeMois]
+
+		annotation SummarizationSetBy = User
+
+	column Année-Mois
+		dataType: string
+		lineageTag: a4410b77-4ccf-5e45-a810-0bb3d52492f3
+		summarizeBy: none
+		sourceColumn: [Année-Mois]
+		sortByColumn: CleAnneeMois
+
+		annotation SummarizationSetBy = User
+
+	column Trimestre
+		dataType: string
+		lineageTag: a6ca5a41-498d-52f6-a99a-de64fc9e0b20
+		summarizeBy: none
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = User
+
+	column JourOuvre
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3e1794a1-04d9-5b52-a6d3-abdb69ab1b30
+		summarizeBy: none
+		sourceColumn: [JourOuvre]
+
+		annotation SummarizationSetBy = User
+
+	partition Calendrier = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    CALENDAR(DATE(2018, 1, 1), DATE(2026, 12, 31)),
+				    "Année", YEAR([Date]),
+				    "NumMois", MONTH([Date]),
+				    "Mois", FORMAT([Date], "mmm"),
+				    "CleAnneeMois", YEAR([Date]) * 100 + MONTH([Date]),
+				    "Année-Mois", FORMAT([Date], "mmm yyyy"),
+				    "Trimestre", "T" & QUARTER([Date]),
+				    "JourOuvre", IF(WEEKDAY([Date], 2) <= 5, 1, 0)
+				)
+

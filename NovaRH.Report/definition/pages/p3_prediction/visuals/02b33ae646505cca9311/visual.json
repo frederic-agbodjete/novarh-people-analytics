@@ -1,0 +1,260 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "02b33ae646505cca9311",
+  "position": {
+    "x": 20,
+    "y": 256,
+    "z": 1700,
+    "height": 452,
+    "width": 560,
+    "tabOrder": 1700
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Employes"
+                    }
+                  },
+                  "Property": "NomComplet"
+                }
+              },
+              "queryRef": "Employes.NomComplet",
+              "nativeQueryRef": "NomComplet",
+              "displayName": "Salarié"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Departements"
+                    }
+                  },
+                  "Property": "Departement"
+                }
+              },
+              "queryRef": "Departements.Departement",
+              "nativeQueryRef": "Departement",
+              "displayName": "Département"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Employes"
+                    }
+                  },
+                  "Property": "Engagement"
+                }
+              },
+              "queryRef": "Employes.Engagement",
+              "nativeQueryRef": "Engagement",
+              "displayName": "Engagement"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Employes"
+                    }
+                  },
+                  "Property": "CompaRatio"
+                }
+              },
+              "queryRef": "Employes.CompaRatio",
+              "nativeQueryRef": "CompaRatio",
+              "displayName": "Compa-ratio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Risque de départ"
+                }
+              },
+              "queryRef": "_Mesures.Risque de départ",
+              "nativeQueryRef": "Risque de départ",
+              "displayName": "Risque 12 mois"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Mesures"
+                  }
+                },
+                "Property": "Risque de départ"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Mesures"
+                        }
+                      },
+                      "Property": "Couleur risque"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Mesures.Risque de départ"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Salariés prioritaires — clic droit › Extraire › Fiche salarié'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a372b9307eb9793aa324",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Employes"
+              }
+            },
+            "Property": "NomComplet"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2a358dad1ce5bde6db8d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Departements"
+              }
+            },
+            "Property": "Departement"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b912c54b166d09a38957",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Employes"
+              }
+            },
+            "Property": "Engagement"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9a972e4081a00e3d9d55",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Employes"
+              }
+            },
+            "Property": "CompaRatio"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "81b1499d40c83d1240c4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Risque de départ"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

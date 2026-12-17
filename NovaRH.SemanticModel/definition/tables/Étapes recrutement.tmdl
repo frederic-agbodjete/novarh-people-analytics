@@ -1,0 +1,36 @@
+table 'Étapes recrutement'
+	lineageTag: 2a87263e-ce9f-5d47-9abe-02356973499a
+
+	column Étape
+		dataType: string
+		lineageTag: e3cff267-dd61-553c-9581-c48cf14d46f4
+		summarizeBy: none
+		sourceColumn: [Étape]
+		sortByColumn: Ordre
+
+		annotation SummarizationSetBy = User
+
+	column Ordre
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3ea8171e-bce9-5484-b620-b3cd972bc85e
+		summarizeBy: none
+		sourceColumn: [Ordre]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Étapes recrutement' = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Étape", STRING, "Ordre", INTEGER,
+				    {
+				        {"Candidatures", 1},
+				        {"Présélections", 2},
+				        {"Entretiens", 3},
+				        {"Offres", 4},
+				        {"Embauches", 5}
+				    }
+				)
+

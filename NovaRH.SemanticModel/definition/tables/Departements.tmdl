@@ -1,0 +1,39 @@
+table Departements
+	lineageTag: 7899ef93-be95-5613-9f92-ada76f6a7fdc
+
+	column DepartementID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fd6157d7-4521-5f52-b0e2-1bcfc0e63ce7
+		summarizeBy: none
+		sourceColumn: DepartementID
+
+		annotation SummarizationSetBy = User
+
+	column Departement
+		dataType: string
+		lineageTag: 799bd56c-9899-56b1-a777-5229f6ad0fe5
+		summarizeBy: none
+		sourceColumn: Departement
+
+		annotation SummarizationSetBy = User
+
+	column Direction
+		dataType: string
+		lineageTag: 0df0f0ae-3f71-54a5-bb72-5a6153414166
+		summarizeBy: none
+		sourceColumn: Direction
+
+		annotation SummarizationSetBy = User
+
+	partition Departements = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "departements.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"DepartementID", Int64.Type}, {"Departement", type text}, {"Direction", type text}}, "en-US")
+				in
+				    Types
+

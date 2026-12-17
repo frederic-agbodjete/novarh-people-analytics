@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "p1_synthese",
+    "p2_attrition",
+    "p3_prediction",
+    "p4_talents",
+    "p5_equite",
+    "p6_recrutement",
+    "p7_fiche"
+  ],
+  "activePageName": "p1_synthese"
+}

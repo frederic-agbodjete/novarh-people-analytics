@@ -1,0 +1,268 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Data Analyst</title>
+<meta name="claude:search" content="Portfolio de Data Analyst présentant NovaRH, un projet People Analytics Power BI construit de A à Z : génération de données en Python, modélisation, mesures DAX et rapport de sept pages. On y parcourt les étapes du cycle de vie de la donnée, une galerie des pages du rapport, les principaux enseignements et les compétences. Page sombre turquoise façon tableau de bord, proche d'une étude de cas ou d'un CV en ligne.">
+<meta name="description" content="Portfolio Data Analyst / Power BI — projet NovaRH People Analytics, du code Python au dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1120;--card:#131c31;--line:#1e293b;--ink:#f8fafc;--mut:#94a3b8;--teal:#2dd4bf;--rose:#fb7185;--amber:#fbbf24;--violet:#a78bfa}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5vw,56px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;margin-bottom:12px}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.mut{color:var(--mut)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:20px;align-items:center;padding:14px max(5vw,16px);max-width:none}
+nav b{font-weight:800;margin-right:auto}
+nav .scroll{display:flex;gap:18px}
+nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--teal);color:var(--teal);background:none;font:inherit;font-weight:700;cursor:pointer}
+.btn.p{background:var(--teal);color:var(--bg)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .role{color:var(--teal);font-weight:700;margin-bottom:14px}
+.hero p.lead{font-size:18px;color:var(--mut);margin:18px 0 26px;max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #2dd4bf55,0 0 0 8px var(--card)}
+.stats{background:var(--card);border-block:1px solid var(--line)}
+.stats .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;text-align:center}
+.stats strong{display:block;font-size:clamp(28px,3.4vw,44px);font-weight:800;color:var(--teal);line-height:1.1}
+.stats span{color:var(--mut);font-size:15px}
+.steps{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px;margin-top:28px}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li button{width:100%;text-align:left;display:flex;gap:14px;align-items:center;min-height:56px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.steps li button i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--teal)}
+.steps li button[aria-selected=true]{border-color:var(--teal)}
+.steps li button[aria-selected=true] i{background:var(--teal);color:var(--bg)}
+.detail{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
+.detail .tool{color:var(--teal);font-weight:700;margin-bottom:6px}
+.detail ul{margin:14px 0 0;padding-left:20px}
+.detail li{margin-bottom:6px}
+.code{position:relative;margin-top:18px}
+pre{background:#060a14;border:1px solid var(--line);border-radius:12px;padding:16px;font:13.5px/1.55 Consolas,"Cascadia Mono",monospace;color:#cbd5e1;overflow-x:auto;margin:0}
+.copy{position:absolute;top:8px;right:8px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.page{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:28px;align-items:start}
+.page h3{font-size:26px;margin-bottom:12px}
+.page ul{padding-left:20px;margin:12px 0 0}
+.page li{margin-bottom:8px}
+.finds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.finds div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.finds strong{display:block;font-size:clamp(32px,3.6vw,46px);font-weight:800;line-height:1.05;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips span{padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.skills div{border-top:3px solid var(--teal);background:var(--card);border-radius:0 0 16px 16px;padding:20px}
+.skills p{color:var(--mut);margin-top:8px}
+.cta{background:var(--teal);color:var(--bg)}
+.cta h2{max-width:20em}
+.cta .btn{border-color:var(--bg);color:var(--bg)}
+.cta .btn.p{background:var(--bg);color:var(--teal)}
+.cta p{font-size:18px;margin:10px 0 24px;max-width:38em}
+footer{padding:22px max(5vw,16px);color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:860px){.hero,.steps,.page{grid-template-columns:minmax(0,1fr)}.stats .in{grid-template-columns:repeat(2,minmax(0,1fr))}.finds,.skills{grid-template-columns:minmax(0,1fr)}nav .scroll{display:none}}
+@media(min-width:861px) and (max-width:1100px){.finds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="in"><b id="nom">Fréderic Agbodjete</b>
+<div class="scroll"><a href="#projet">Projet</a><a href="#demarche">Démarche</a><a href="#rapport">Rapport</a><a href="#insights">Enseignements</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="band" id="projet"><div class="in hero">
+<div>
+<p class="role">Data Analyst · Power BI · Python</p>
+<h1>De la donnée brute à la décision RH</h1>
+<p class="lead">NovaRH est un outil de People Analytics que j'ai construit de bout en bout : je simule les données en Python, je les modélise dans Power BI et je les transforme en un rapport qui répond à trois questions : combien coûtent les départs, qui risque de partir et pourquoi.</p>
+<div class="ctas"><a class="btn p" href="#rapport">Voir le rapport</a><a class="btn lien" data-k="github" href="#">Code sur GitHub</a><a class="btn lien" data-k="linkedin" href="#">LinkedIn</a></div>
+</div>
+<div class="shot"><img src="img/1_synthese.webp" width="906" height="507" alt="Page Vue d'ensemble du rapport NovaRH : 1 690 salariés, turnover 13,2 %, absentéisme 4,8 %, évolution de l'effectif et flux mensuels"></div>
+</div></header>
+
+<section class="stats band" aria-label="Le projet en chiffres"><div class="in">
+<div><strong>~60 000</strong><span>lignes générées</span></div>
+<div><strong>7</strong><span>tables sources</span></div>
+<div><strong>~60</strong><span>mesures DAX</span></div>
+<div><strong>7</strong><span>pages de rapport</span></div>
+<div><strong>139</strong><span>visuels</span></div>
+</div></section>
+
+<section class="band" id="demarche"><div class="in">
+<h2>Tout le cycle de vie de la donnée, en six étapes</h2>
+<p class="mut">Cliquez sur une étape pour voir ce que j'ai fait et un extrait du code.</p>
+<div class="steps">
+<ol id="liste" role="tablist" aria-label="Étapes"></ol>
+<div class="detail" id="detail" role="tabpanel" aria-live="polite"></div>
+</div>
+</div></section>
+
+<section class="band" id="rapport" style="background:var(--card)"><div class="in">
+<h2>Le rapport, page par page</h2>
+<p class="mut">Thème sombre sur mesure, navigation par boutons, fiche salarié en extraction (drill-through) et visuels d'IA.</p>
+<div class="tabs" id="tabs" role="tablist" aria-label="Pages du rapport"></div>
+<div class="page" id="page" role="tabpanel"></div>
+</div></section>
+
+<section class="band" id="insights"><div class="in">
+<h2>Ce que les données racontent</h2>
+<p class="mut">Les données sont fictives, mais la démarche d'analyse est celle d'un vrai projet.</p>
+<div class="finds">
+<div><strong style="color:var(--rose)">22 % → 13,2 %</strong><p>Le turnover a nettement baissé depuis 2018, après un pic de « grande démission » en 2021-2022.</p></div>
+<div><strong style="color:var(--amber)">× 1,8</strong><p>Un salaire sous le marché (compa-ratio ≤ 0,68) est le premier facteur de départ repéré par l'analyse des influenceurs clés.</p></div>
+<div><strong style="color:var(--teal)">952 K€</strong><p>Économies annuelles estimées si le turnover baisse de 20 %, d'après le simulateur « what-if ».</p></div>
+<div><strong style="color:var(--violet)">41 % → 24 %</strong><p>Part de femmes des techniciens aux directeurs : le plafond de verre est visible dès le premier coup d'œil.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="competences" style="background:var(--card)"><div class="in">
+<h2>Compétences démontrées</h2>
+<div class="skills">
+<div><h3>Préparation des données</h3><p>Python (simulation de données), fichiers CSV, Power Query, import paramétré.</p></div>
+<div><h3>Modélisation</h3><p>Schéma en étoile, table calendrier, relations actives et inactives, format TMDL.</p></div>
+<div><h3>DAX avancé</h3><p>Time intelligence, USERELATIONSHIP, GENERATESERIES, paramètres what-if, mise en forme par mesure.</p></div>
+<div><h3>Data visualisation</h3><p>Storytelling, hiérarchie visuelle, thème JSON sur mesure, navigation et drill-through.</p></div>
+<div><h3>Analyse métier</h3><p>Turnover, eNPS, 9-Box, équité salariale, coût et délai de recrutement.</p></div>
+<div><h3>Industrialisation</h3><p>Projet PBIP versionnable dans Git, généré par script et validé contre les schémas JSON de Microsoft.</p></div>
+</div>
+<div class="chips"><span>Power BI</span><span>DAX</span><span>Power Query (M)</span><span>Python</span><span>Git</span><span>JSON</span><span>Data storytelling</span></div>
+</div></section>
+
+<section class="band cta" id="contact"><div class="in">
+<h2>Je recherche un poste de Data Analyst ou de Consultant BI</h2>
+<p>Vous avez un besoin de reporting, de modélisation ou d'analyse ? Parlons-en.</p>
+<div class="ctas"><a class="btn p lien" data-k="linkedin" href="#">Me contacter sur LinkedIn</a><a class="btn lien" data-k="email" href="#">Écrire un e-mail</a><a class="btn lien" data-k="github" href="#">Voir le code</a></div>
+<p id="mail" style="font-size:15px;margin-top:14px"></p>
+</div></section>
+
+<footer>NovaRH · Nova Industries est une entreprise fictive ; toutes les données sont générées pour l'exercice.</footer>
+
+<script>
+{
+// Renseignez vos liens ici : un lien vide masque le bouton correspondant.
+const LIENS = {
+  linkedin: "https://www.linkedin.com/in/fr%C3%A9deric-agbodjete",
+  github: "",
+  email: ""
+};
+
+const ETAPES = [
+  {t:"Générer", o:"Python", d:"Un simulateur crée l'historique RH de Nova Industries, mois par mois, de janvier 2018 à novembre 2026.",
+   l:["3 712 salariés, dont 1 690 en poste, sur 8 sites et 10 départements","Départs tirés selon l'engagement, le salaire face au marché, l'ancienneté et les heures sup","Évaluations, absences, formations et recrutements cohérents avec chaque parcours"],
+   c:`# probabilité mensuelle de départ d'un salarié (extrait)
+z = -5.75
+z += (3.2 - e["Engagement"]) * 0.95
+z += (1.0 - compa) * 4.0
+z += 0.9 if anciennete < 1 else (0.4 if anciennete < 2 else (-0.4 if anciennete > 7 else 0))
+z += -0.35 if e["JoursTeletravail"] >= 2 else 0
+z += 0.06 * e["_heures_sup"]
+z += 0.5 if e["Contrat"] == "CDD" else 0
+return 1 / (1 + math.exp(-z))`},
+  {t:"Ingérer", o:"Power Query", d:"Les sept fichiers CSV sont importés avec un seul paramètre de dossier : on change ce paramètre pour brancher d'autres données.",
+   l:["Paramètre DossierDonnees réutilisé par toutes les requêtes","Types et culture fr-FR définis explicitement","Aucune transformation manuelle : tout est rejouable"],
+   c:`let
+    Source = Csv.Document(File.Contents(DossierDonnees & "employes.csv"),
+        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+in
+    Entetes`},
+  {t:"Modéliser", o:"Modèle sémantique", d:"Un schéma en étoile autour de la table Employes, avec une table calendrier et 13 relations.",
+   l:["Relations inactives sur les dates d'embauche et de départ, activées dans les mesures","Tables de paramètres : simulateur what-if et étapes du recrutement","Dossiers d'affichage numérotés pour retrouver chaque mesure"],
+   c:`relationship Employes_DateDepart
+    isActive: false
+    fromColumn: Employes.DateDepart
+    toColumn: Calendrier.Date`},
+  {t:"Calculer", o:"DAX", d:"Une soixantaine de mesures : turnover glissant, effectif moyen, eNPS, 9-Box, score de risque et économies simulées.",
+   l:["Turnover 12 mois = départs sur 12 mois / effectif moyen sur 12 fins de mois","Comparaison N-1 en points avec DATEADD","Couleurs pilotées par des mesures pour la mise en forme conditionnelle"],
+   c:`Départs 12M =
+VAR d = [Date de référence]
+RETURN
+    IF(NOT ISBLANK(d),
+        CALCULATE([Départs], DATESINPERIOD(Calendrier[Date], d, -12, MONTH)))
+
+Turnover 12M =
+IF([Date de référence] >= DATE(2018, 12, 31),
+    DIVIDE([Départs 12M], [Effectif moyen 12M]))`},
+  {t:"Visualiser", o:"Rapport Power BI", d:"Sept pages qui vont de la vue d'ensemble à la fiche individuelle, dans un thème sombre conçu pour le projet.",
+   l:["Synthèse, Attrition, Prédiction, Talents, Équité, Recrutement","Fiche salarié accessible par clic droit › Extraire","Influenceurs clés et arbre de décomposition pour expliquer les départs"],
+   c:`{
+  "name": "NovaRH Nocturne",
+  "dataColors": ["#2DD4BF", "#A78BFA", "#FB7185", "#FBBF24", "#38BDF8"],
+  "tableAccent": "#2DD4BF",
+  "good": "#34D399", "bad": "#FB7185", "neutral": "#FBBF24"
+}`},
+  {t:"Industrialiser", o:"PBIP · Git", d:"Le projet est enregistré au format PBIP : le modèle en TMDL et le rapport en PBIR sont du texte, donc versionnables et relisibles.",
+   l:["Modèle et rapport générés par script Python","150 fichiers JSON validés automatiquement contre les schémas officiels","Reconstruction complète du projet en une commande"],
+   c:`python scripts/generer_donnees.py Donnees
+python scripts/construire_pbip.py . schemas
+# Validation : 150 fichiers JSON, 0 erreur(s)`}
+];
+
+const PAGES = [
+  {t:"Synthèse", i:"1_synthese", h:"Vue d'ensemble", l:["1 690 salariés, turnover de 13,2 % sur 12 mois (+1,0 pt sur un an)","Flux mensuels d'embauches et de départs","Répartition par département, contrat et site"]},
+  {t:"Attrition", i:"2_attrition", h:"Qui part, quand et pourquoi ?", l:["218 départs sur 12 mois, dont 30 % avant un an d'ancienneté","Turnover glissant total et volontaire","Engagement et turnover par département, motifs de départ"]},
+  {t:"Prédiction", i:"3_prediction", h:"Anticiper et chiffrer les départs", l:["Score de risque à 12 mois pour chaque salarié","Coût attendu des départs : environ 5 M€","Simulateur : −20 % de turnover = 952 K€ économisés"]},
+  {t:"Talents", i:"4_talents", h:"Performance, potentiel et engagement", l:["Matrice 9-Box colorée par mesure DAX","eNPS de −33 à −17 entre la première et la dernière campagne","Engagement moyen par département"]},
+  {t:"Équité", i:"5_equite", h:"Diversité et égalité", l:["Pyramide des âges par genre","Écart salarial brut de 8,6 %, et de 3,8 % à niveau égal","29 % de femmes managers pour un objectif de 40 %"]},
+  {t:"Recrutement", i:"6_recrutement", h:"Recrutement et formation", l:["Entonnoir de 132 000 candidatures pour 2 562 postes pourvus","Cooptation : 38 jours de délai contre 75 via les écoles","19,4 heures de formation par salarié et par an"]}
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+for (const a of document.querySelectorAll(".lien")) {
+  const v = LIENS[a.dataset.k];
+  if (!v) { a.hidden = true; continue; }
+  a.href = a.dataset.k === "email" ? "mailto:" + v : v;
+  if (a.dataset.k === "email") $("mail").textContent = v;
+}
+
+function etape(n) {
+  const e = ETAPES[n];
+  for (const b of document.querySelectorAll("#liste button")) b.setAttribute("aria-selected", b.dataset.n == n);
+  $("detail").innerHTML = `<p class="tool">${esc(e.o)}</p><h3>${esc(e.t)}</h3><p style="margin-top:10px">${esc(e.d)}</p>
+    <ul>${e.l.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    <div class="code"><button class="copy" type="button">Copier</button><pre><code>${esc(e.c)}</code></pre></div>`;
+  $("detail").querySelector(".copy").addEventListener("click", ev => {
+    navigator.clipboard.writeText(e.c).then(() => ev.target.textContent = "Copié", () => ev.target.textContent = "Copie impossible");
+  });
+}
+$("liste").innerHTML = ETAPES.map((e, n) => `<li><button type="button" role="tab" id="etape-${n}" data-n="${n}"><i>${n + 1}</i>${esc(e.t)}<span class="mut" style="margin-left:auto;font-weight:600;font-size:14px">${esc(e.o)}</span></button></li>`).join("");
+$("liste").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) etape(+b.dataset.n); });
+
+function page(n) {
+  const p = PAGES[n];
+  for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-selected", b.dataset.n == n);
+  $("page").innerHTML = `<div class="shot"><img src="img/${p.i}.webp" width="906" height="507" alt="Page ${esc(p.h)} du rapport NovaRH"></div>
+    <div><h3>${esc(p.h)}</h3><ul>${p.l.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+}
+$("tabs").innerHTML = PAGES.map((p, n) => `<button type="button" role="tab" id="page-${n}" data-n="${n}">${esc(p.t)}</button>`).join("");
+$("tabs").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) page(+b.dataset.n); });
+$("tabs").addEventListener("keydown", ev => {
+  if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+  const cur = +document.querySelector('#tabs [aria-selected="true"]').dataset.n;
+  const n = (cur + (ev.key === "ArrowRight" ? 1 : PAGES.length - 1)) % PAGES.length;
+  page(n); $("page-" + n).focus();
+});
+
+etape(3);
+page(2);
+}
+</script>
+</body>
+</html>

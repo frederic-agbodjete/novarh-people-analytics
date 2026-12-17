@@ -1,0 +1,11 @@
+DepartementID,Departement,Direction
+1,Direction Générale,Direction Générale
+2,Finance,Fonctions Support
+3,Ressources Humaines,Fonctions Support
+4,IT & Data,Technologie
+5,R&D,Technologie
+6,Marketing,Commerce
+7,Commercial,Commerce
+8,Production,Opérations
+9,Logistique,Opérations
+10,Service Client,Commerce

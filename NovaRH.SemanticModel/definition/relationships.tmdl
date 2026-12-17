@@ -1,0 +1,54 @@
+relationship 3e9abe94-e589-5155-b59e-c0d7daa602e2
+	fromColumn: Employes.DepartementID
+	toColumn: Departements.DepartementID
+
+relationship d38cd8a1-ce54-5598-8a17-e75f8c678eb7
+	fromColumn: Employes.SiteID
+	toColumn: Sites.SiteID
+
+relationship cf232429-cc45-52b1-b60b-a182db2b3cac
+	isActive: false
+	fromColumn: Employes.DateEmbauche
+	toColumn: Calendrier.Date
+
+relationship 394024ca-1dfb-5df4-9634-774b7d3b51bf
+	isActive: false
+	fromColumn: Employes.DateDepart
+	toColumn: Calendrier.Date
+
+relationship c969d18c-717d-5d88-98d6-1220467abe67
+	fromColumn: Evaluations.EmployeID
+	toColumn: Employes.EmployeID
+
+relationship d9d34591-e324-50f1-94a3-8f5affc28a5f
+	fromColumn: Evaluations.DateEvaluation
+	toColumn: Calendrier.Date
+
+relationship 34a2e715-4fd5-5e4a-b2ee-c277b731899b
+	fromColumn: Absences.EmployeID
+	toColumn: Employes.EmployeID
+
+relationship c1647bbe-a5ca-5e08-9008-b0f1581f84c3
+	fromColumn: Absences.Date
+	toColumn: Calendrier.Date
+
+relationship 7f566f3e-ff1b-5eca-b1b0-ff0a2b08f03f
+	fromColumn: Formations.EmployeID
+	toColumn: Employes.EmployeID
+
+relationship bf352ac9-733b-5bd9-a6a2-18bf20947ae4
+	fromColumn: Formations.Date
+	toColumn: Calendrier.Date
+
+relationship 017175d6-afd9-5eed-92ec-8bc7e57082d3
+	fromColumn: Recrutements.DepartementID
+	toColumn: Departements.DepartementID
+
+relationship 3d04dd81-7be1-5754-82ee-fe7be9d58838
+	fromColumn: Recrutements.SiteID
+	toColumn: Sites.SiteID
+
+relationship 2c893fef-f951-58c9-b61e-d1d8076a1c45
+	fromColumn: Recrutements.DatePourvu
+	toColumn: Calendrier.Date
+

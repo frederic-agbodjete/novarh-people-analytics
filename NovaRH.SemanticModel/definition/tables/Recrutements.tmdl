@@ -1,0 +1,162 @@
+table Recrutements
+	lineageTag: 604c6e1c-cb48-54f5-9c72-2721e23b31a2
+
+	column RecrutementID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6708acf5-917f-5ea4-8b3b-e1226e2f30e2
+		summarizeBy: none
+		sourceColumn: RecrutementID
+
+		annotation SummarizationSetBy = User
+
+	column EmployeID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8757af48-5eb6-58c7-ad77-72e43adb4e10
+		summarizeBy: none
+		sourceColumn: EmployeID
+
+		annotation SummarizationSetBy = User
+
+	column DepartementID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5f3187e7-7234-5d42-9899-349d1038a904
+		summarizeBy: none
+		sourceColumn: DepartementID
+
+		annotation SummarizationSetBy = User
+
+	column SiteID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4ce07a6a-bc6c-5c5a-ace4-bb2958935ea2
+		summarizeBy: none
+		sourceColumn: SiteID
+
+		annotation SummarizationSetBy = User
+
+	column Poste
+		dataType: string
+		lineageTag: 9f40254e-2e5d-5bd4-b40b-6b01e1dfd1d9
+		summarizeBy: none
+		sourceColumn: Poste
+
+		annotation SummarizationSetBy = User
+
+	column Niveau
+		dataType: string
+		lineageTag: bb31d30c-065a-5d69-bc58-357be49b4c12
+		summarizeBy: none
+		sourceColumn: Niveau
+
+		annotation SummarizationSetBy = User
+
+	column Source
+		dataType: string
+		lineageTag: a86398ad-7ac1-5507-9256-d441a93031a9
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = User
+
+	column DateOuverture
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 77e9ed20-2f90-56c9-9363-6a9a9a6476b6
+		summarizeBy: none
+		sourceColumn: DateOuverture
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatePourvu
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: f4a1c962-9c03-585d-b073-36e6a0f740de
+		summarizeBy: none
+		sourceColumn: DatePourvu
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DelaiJours
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ddb31e4-b5b1-5a57-b406-72c3858be7ab
+		summarizeBy: none
+		sourceColumn: DelaiJours
+
+		annotation SummarizationSetBy = User
+
+	column Candidats
+		dataType: int64
+		formatString: 0
+		lineageTag: fc7a65c5-fdd1-542f-8153-d1eaa8f1d9be
+		summarizeBy: sum
+		sourceColumn: Candidats
+
+		annotation SummarizationSetBy = User
+
+	column Preselectionnes
+		dataType: int64
+		formatString: 0
+		lineageTag: d70d1d76-5f33-5d83-8ac7-9a573c9cf61e
+		summarizeBy: sum
+		sourceColumn: Preselectionnes
+
+		annotation SummarizationSetBy = User
+
+	column Entretiens
+		dataType: int64
+		formatString: 0
+		lineageTag: 31de9b78-40e6-5a13-b3c6-61adaba2df23
+		summarizeBy: sum
+		sourceColumn: Entretiens
+
+		annotation SummarizationSetBy = User
+
+	column Offres
+		dataType: int64
+		formatString: 0
+		lineageTag: 773b5d82-0810-5eeb-881c-aebc3f96933a
+		summarizeBy: sum
+		sourceColumn: Offres
+
+		annotation SummarizationSetBy = User
+
+	column Embauches
+		dataType: int64
+		formatString: 0
+		lineageTag: 632b24ba-6571-55cd-95ed-0306d2959ee9
+		summarizeBy: sum
+		sourceColumn: Embauches
+
+		annotation SummarizationSetBy = User
+
+	column CoutRecrutement
+		dataType: double
+		formatString: #,0 €
+		lineageTag: 04bd2850-379d-5568-9780-fb36b00ed86a
+		summarizeBy: sum
+		sourceColumn: CoutRecrutement
+
+		annotation SummarizationSetBy = User
+
+	partition Recrutements = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "recrutements.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"RecrutementID", Int64.Type}, {"EmployeID", Int64.Type}, {"DepartementID", Int64.Type}, {"SiteID", Int64.Type}, {"Poste", type text}, {"Niveau", type text}, {"Source", type text}, {"DateOuverture", type date}, {"DatePourvu", type date}, {"DelaiJours", Int64.Type}, {"Candidats", Int64.Type}, {"Preselectionnes", Int64.Type}, {"Entretiens", Int64.Type}, {"Offres", Int64.Type}, {"Embauches", Int64.Type}, {"CoutRecrutement", type number}}, "en-US")
+				in
+				    Types
+

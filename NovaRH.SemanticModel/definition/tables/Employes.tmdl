@@ -1,0 +1,304 @@
+table Employes
+	lineageTag: 73f686df-07d6-5169-a58f-03d517f8248a
+
+	column EmployeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0101a523-5745-5337-8a16-9a4cc6f62a18
+		summarizeBy: none
+		sourceColumn: EmployeID
+
+		annotation SummarizationSetBy = User
+
+	column Prenom
+		dataType: string
+		lineageTag: 26d44bab-6f98-5b4b-95b0-8b976f424ecf
+		summarizeBy: none
+		sourceColumn: Prenom
+
+		annotation SummarizationSetBy = User
+
+	column Nom
+		dataType: string
+		lineageTag: 0d3f2d1f-dd5e-57c5-9685-fcaf96a332f1
+		summarizeBy: none
+		sourceColumn: Nom
+
+		annotation SummarizationSetBy = User
+
+	column NomComplet
+		dataType: string
+		lineageTag: 2ddaa873-e375-5d80-9187-fefa77c7f174
+		summarizeBy: none
+		sourceColumn: NomComplet
+
+		annotation SummarizationSetBy = User
+
+	column Genre
+		dataType: string
+		lineageTag: 0b9e72b9-b7ac-5918-aaea-dfd26e431b1b
+		summarizeBy: none
+		sourceColumn: Genre
+
+		annotation SummarizationSetBy = User
+
+	column DateNaissance
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: e697bdb6-8a35-5930-b078-07f91cd982db
+		summarizeBy: none
+		sourceColumn: DateNaissance
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateEmbauche
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: b264c2e5-1369-58da-a6b7-dde2d739349d
+		summarizeBy: none
+		sourceColumn: DateEmbauche
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateDepart
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 172725df-c645-5da3-ad9d-541b746e81cf
+		summarizeBy: none
+		sourceColumn: DateDepart
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MotifDepart
+		dataType: string
+		lineageTag: ee478db0-660f-59a1-9280-0dbc16553df0
+		summarizeBy: none
+		sourceColumn: MotifDepart
+
+		annotation SummarizationSetBy = User
+
+	column DepartementID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3eae975f-5474-5c1d-a77a-02309b58e1a8
+		summarizeBy: none
+		sourceColumn: DepartementID
+
+		annotation SummarizationSetBy = User
+
+	column SiteID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4605484a-d7b0-5eb9-8cdf-49c23fdbc382
+		summarizeBy: none
+		sourceColumn: SiteID
+
+		annotation SummarizationSetBy = User
+
+	column Poste
+		dataType: string
+		lineageTag: 355c74aa-a87b-5b37-b38b-c6d04f7a300e
+		summarizeBy: none
+		sourceColumn: Poste
+
+		annotation SummarizationSetBy = User
+
+	column Niveau
+		dataType: string
+		lineageTag: 34f13866-1825-5a1c-bfab-c0ef6c849e77
+		summarizeBy: none
+		sourceColumn: Niveau
+		sortByColumn: NiveauOrdre
+
+		annotation SummarizationSetBy = User
+
+	column NiveauOrdre
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5e00055b-3e5a-5ba9-9d06-0d268f98dae7
+		summarizeBy: none
+		sourceColumn: NiveauOrdre
+
+		annotation SummarizationSetBy = User
+
+	column Contrat
+		dataType: string
+		lineageTag: a1a97d42-ff37-5e56-a1d4-c466a87cea29
+		summarizeBy: none
+		sourceColumn: Contrat
+
+		annotation SummarizationSetBy = User
+
+	column JoursTeletravail
+		dataType: int64
+		formatString: 0
+		lineageTag: 63cc3b8f-0125-59a7-8df7-eaeafe2476ff
+		summarizeBy: none
+		sourceColumn: JoursTeletravail
+
+		annotation SummarizationSetBy = User
+
+	column SalaireAnnuel
+		dataType: double
+		formatString: #,0 €
+		lineageTag: d8c87939-f8a3-5841-92ec-5c78adb5fa17
+		summarizeBy: none
+		sourceColumn: SalaireAnnuel
+
+		annotation SummarizationSetBy = User
+
+	column CompaRatio
+		dataType: double
+		formatString: 0.00
+		lineageTag: 07514d87-f6b2-5ec1-aa7e-3683c7d620f9
+		summarizeBy: none
+		sourceColumn: CompaRatio
+
+		annotation SummarizationSetBy = User
+
+	column DistanceKm
+		dataType: double
+		formatString: 0.0
+		lineageTag: ddfaa47e-3b51-5bb6-9e23-e8ac163bbbc3
+		summarizeBy: none
+		sourceColumn: DistanceKm
+
+		annotation SummarizationSetBy = User
+
+	column HeuresSupMois
+		dataType: double
+		formatString: 0.0
+		lineageTag: 460a3d65-096f-593b-8079-3b95cfd71cc2
+		summarizeBy: none
+		sourceColumn: HeuresSupMois
+
+		annotation SummarizationSetBy = User
+
+	column Engagement
+		dataType: double
+		formatString: 0.00
+		lineageTag: a2ef3603-9460-56d2-ad25-1979122b8532
+		summarizeBy: none
+		sourceColumn: Engagement
+
+		annotation SummarizationSetBy = User
+
+	column ScoreRisque
+		dataType: double
+		formatString: 0 %
+		lineageTag: d3b3538c-ad01-541f-b780-f8001c62b22f
+		summarizeBy: none
+		sourceColumn: ScoreRisque
+
+		annotation SummarizationSetBy = User
+
+	column SourceRecrutement
+		dataType: string
+		lineageTag: 1be533b2-33f6-5caa-9cb0-f018f359b137
+		summarizeBy: none
+		sourceColumn: SourceRecrutement
+
+		annotation SummarizationSetBy = User
+
+	column Statut = IF(ISBLANK(Employes[DateDepart]), "Actif", "Parti")
+		dataType: string
+		lineageTag: e3b63400-d61b-58ff-9b77-8e28d2ba88b4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Age = INT(YEARFRAC(Employes[DateNaissance], COALESCE(Employes[DateDepart], DATE(2026, 11, 30))))
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 855e9cb1-93b5-5d51-953e-a3a8d6b6b6bb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Tranche d''âge' = SWITCH(TRUE(), Employes[Age] < 25, "< 25 ans", Employes[Age] < 35, "25-34 ans", Employes[Age] < 45, "35-44 ans", Employes[Age] < 55, "45-54 ans", "55 ans et +")
+		dataType: string
+		lineageTag: 39e11867-2198-5f4b-8362-decad35d27d6
+		summarizeBy: none
+		sortByColumn: OrdreAge
+
+		annotation SummarizationSetBy = User
+
+	column OrdreAge = SWITCH(TRUE(), Employes[Age] < 25, 1, Employes[Age] < 35, 2, Employes[Age] < 45, 3, Employes[Age] < 55, 4, 5)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b7099d7d-21f3-534b-94b6-caa1b995d8ce
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Ancienneté = YEARFRAC(Employes[DateEmbauche], COALESCE(Employes[DateDepart], DATE(2026, 11, 30)))
+		dataType: double
+		formatString: 0.0
+		lineageTag: a99d9600-089e-55b2-9a97-0552d035488b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Tranche d''ancienneté' = SWITCH(TRUE(), Employes[Ancienneté] < 1, "< 1 an", Employes[Ancienneté] < 3, "1-2 ans", Employes[Ancienneté] < 6, "3-5 ans", Employes[Ancienneté] < 11, "6-10 ans", "> 10 ans")
+		dataType: string
+		lineageTag: e4fdb222-ea6b-565b-8dcb-3d02b7ac6727
+		summarizeBy: none
+		sortByColumn: OrdreAnciennete
+
+		annotation SummarizationSetBy = User
+
+	column OrdreAnciennete = SWITCH(TRUE(), Employes[Ancienneté] < 1, 1, Employes[Ancienneté] < 3, 2, Employes[Ancienneté] < 6, 3, Employes[Ancienneté] < 11, 4, 5)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: da24a7c0-858c-5640-ada5-160ebb3cfb5a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Niveau de risque' = SWITCH(TRUE(), ISBLANK(Employes[ScoreRisque]), "Non applicable", Employes[ScoreRisque] >= 0.5, "Élevé", Employes[ScoreRisque] >= 0.25, "Modéré", "Faible")
+		dataType: string
+		lineageTag: 64dcd07d-4715-5610-a1df-072e5b651bbe
+		summarizeBy: none
+		sortByColumn: OrdreRisque
+
+		annotation SummarizationSetBy = User
+
+	column OrdreRisque = SWITCH(TRUE(), ISBLANK(Employes[ScoreRisque]), 4, Employes[ScoreRisque] >= 0.5, 1, Employes[ScoreRisque] >= 0.25, 2, 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8fa4dc0f-322b-5d84-830a-fd347b53221c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Télétravail = Employes[JoursTeletravail] & " j / semaine"
+		dataType: string
+		lineageTag: 04820402-9d99-5c9d-b4e9-9773890e2b6b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Employes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "employes.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"EmployeID", Int64.Type}, {"Prenom", type text}, {"Nom", type text}, {"NomComplet", type text}, {"Genre", type text}, {"DateNaissance", type date}, {"DateEmbauche", type date}, {"DateDepart", type date}, {"MotifDepart", type text}, {"DepartementID", Int64.Type}, {"SiteID", Int64.Type}, {"Poste", type text}, {"Niveau", type text}, {"NiveauOrdre", Int64.Type}, {"Contrat", type text}, {"JoursTeletravail", Int64.Type}, {"SalaireAnnuel", type number}, {"CompaRatio", type number}, {"DistanceKm", type number}, {"HeuresSupMois", type number}, {"Engagement", type number}, {"ScoreRisque", type number}, {"SourceRecrutement", type text}}, "en-US")
+				in
+				    Types
+

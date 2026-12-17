@@ -1,0 +1,569 @@
+table _Mesures
+	lineageTag: 99c2cf6d-ecce-5ddd-a1e3-ef88d8588737
+
+	measure 'Dernière date de données' =
+			MAX(
+			    CALCULATE(MAX(Employes[DateEmbauche]), REMOVEFILTERS()),
+			    CALCULATE(MAX(Employes[DateDepart]), REMOVEFILTERS())
+			)
+		formatString: dd/mm/yyyy
+		displayFolder: 0. Référence
+		lineageTag: 64035962-6ebe-548a-b302-b0c81a652461
+
+	measure 'Date de référence' =
+			VAR dmin = MIN(Calendrier[Date])
+			VAR dmax = MAX(Calendrier[Date])
+			VAR dlast = [Dernière date de données]
+			RETURN
+			    IF(dmin > dlast, BLANK(), MIN(dmax, dlast))
+		formatString: dd/mm/yyyy
+		displayFolder: 0. Référence
+		lineageTag: 88552c66-f279-5a88-ab36-cc988467e34d
+
+	measure Effectif =
+			VAR d = [Date de référence]
+			RETURN
+			    IF(
+			        NOT ISBLANK(d),
+			        CALCULATE(
+			            COUNTROWS(Employes),
+			            Employes[DateEmbauche] <= d,
+			            ISBLANK(Employes[DateDepart]) || Employes[DateDepart] > d
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 1. Effectifs
+		lineageTag: 3c3fe232-661e-5f15-855e-9a9f74bf85b6
+
+	measure 'Effectif moyen' = AVERAGEX(VALUES(Calendrier[CleAnneeMois]), [Effectif])
+		formatString: #,0
+		displayFolder: 1. Effectifs
+		lineageTag: 05f4e1e0-4f14-545f-b765-e24e63468ac2
+
+	measure 'Effectif femmes' = CALCULATE([Effectif], Employes[Genre] = "Femme")
+		formatString: #,0
+		displayFolder: 1. Effectifs
+		lineageTag: 458cdb46-37e8-5c97-a050-4423fd7ff8e9
+
+	measure '% Femmes' = DIVIDE([Effectif femmes], [Effectif])
+		formatString: 0.0 %
+		displayFolder: 1. Effectifs
+		lineageTag: c9cbe6bc-0a12-54ad-af44-41c5f487a516
+
+	measure 'Effectif pyramide' =
+			VAR e = [Effectif]
+			RETURN
+			    IF(SELECTEDVALUE(Employes[Genre]) = "Homme", -e, e)
+		formatString: #,0;#,0
+		displayFolder: 1. Effectifs
+		lineageTag: 0c1c3484-475d-50ce-9948-e42c5a38bb09
+
+	measure Embauches =
+			IF(
+			    NOT ISBLANK(MAX(Calendrier[Date])),
+			    CALCULATE(COUNTROWS(Employes), USERELATIONSHIP(Employes[DateEmbauche], Calendrier[Date]))
+			)
+		formatString: #,0
+		displayFolder: 1. Effectifs
+		lineageTag: 0078b909-e8a0-58f9-a061-4dde337dffd9
+
+	measure Départs =
+			IF(
+			    NOT ISBLANK(MAX(Calendrier[Date])),
+			    CALCULATE(COUNTROWS(Employes), USERELATIONSHIP(Employes[DateDepart], Calendrier[Date]))
+			)
+		formatString: #,0
+		displayFolder: 1. Effectifs
+		lineageTag: 5774068b-6529-545c-a717-bdf4fcadb6f3
+
+	measure 'Départs (négatif)' = -[Départs]
+		formatString: #,0;#,0
+		displayFolder: 1. Effectifs
+		lineageTag: a43f00d6-7ced-5c91-95c8-4627735ee5b3
+
+	measure 'Solde net' = [Embauches] - [Départs]
+		formatString: +#,0;-#,0;0
+		displayFolder: 1. Effectifs
+		lineageTag: 4325e9e3-fa43-5e03-8840-60565d532be5
+
+	measure 'Ancienneté moyenne' =
+			VAR d = [Date de référence]
+			RETURN
+			    AVERAGEX(
+			        FILTER(
+			            Employes,
+			            Employes[DateEmbauche] <= d
+			                && ( ISBLANK(Employes[DateDepart]) || Employes[DateDepart] > d )
+			        ),
+			        YEARFRAC(Employes[DateEmbauche], d)
+			    )
+		formatString: 0.0 "ans"
+		displayFolder: 1. Effectifs
+		lineageTag: 55cc354f-ff7b-57bb-a0ab-66497a53d719
+
+	measure 'Âge moyen' =
+			VAR d = [Date de référence]
+			RETURN
+			    AVERAGEX(
+			        FILTER(
+			            Employes,
+			            Employes[DateEmbauche] <= d
+			                && ( ISBLANK(Employes[DateDepart]) || Employes[DateDepart] > d )
+			        ),
+			        YEARFRAC(Employes[DateNaissance], d)
+			    )
+		formatString: 0.0 "ans"
+		displayFolder: 1. Effectifs
+		lineageTag: be15fca4-5f2e-5507-ad84-01cd214dc563
+
+	measure 'Départs volontaires' = CALCULATE([Départs], Employes[MotifDepart] IN {"Démission", "Rupture conventionnelle"})
+		formatString: #,0
+		displayFolder: 2. Attrition
+		lineageTag: 3c0fcb87-6f4c-5a49-9eed-5c249ac8e9b8
+
+	measure 'Effectif moyen 12M' =
+			VAR d = [Date de référence]
+			VAR fins = SELECTCOLUMNS(GENERATESERIES(0, 11, 1), "Fin", EOMONTH(d, -[Value]))
+			RETURN
+			    IF(
+			        NOT ISBLANK(d),
+			        AVERAGEX(
+			            fins,
+			            VAR f = MIN([Fin], d)
+			            RETURN
+			                CALCULATE(
+			                    COUNTROWS(Employes),
+			                    Employes[DateEmbauche] <= f,
+			                    ISBLANK(Employes[DateDepart]) || Employes[DateDepart] > f
+			                )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 2. Attrition
+		lineageTag: accc2b38-0b08-530b-ad6c-496d62e48bae
+
+	measure 'Départs 12M' =
+			VAR d = [Date de référence]
+			RETURN
+			    IF(NOT ISBLANK(d), CALCULATE([Départs], DATESINPERIOD(Calendrier[Date], d, -12, MONTH)))
+		formatString: #,0
+		displayFolder: 2. Attrition
+		lineageTag: c37afc23-7796-5868-a298-a1533f01099d
+
+	measure 'Départs volontaires 12M' =
+			VAR d = [Date de référence]
+			RETURN
+			    IF(NOT ISBLANK(d), CALCULATE([Départs volontaires], DATESINPERIOD(Calendrier[Date], d, -12, MONTH)))
+		formatString: #,0
+		displayFolder: 2. Attrition
+		lineageTag: 514e143b-9d48-5c8e-b192-13dabc6d058e
+
+	measure 'Turnover 12M' = IF([Date de référence] >= DATE(2018, 12, 31), DIVIDE([Départs 12M], [Effectif moyen 12M]))
+		formatString: 0.0 %
+		displayFolder: 2. Attrition
+		lineageTag: f12777e7-68c1-5685-a2d1-9aa8f17374b4
+
+	measure 'Turnover volontaire 12M' = IF([Date de référence] >= DATE(2018, 12, 31), DIVIDE([Départs volontaires 12M], [Effectif moyen 12M]))
+		formatString: 0.0 %
+		displayFolder: 2. Attrition
+		lineageTag: b7a7bdf5-dd50-5fb3-92dc-be4960141a85
+
+	measure 'Turnover 12M N-1' = CALCULATE([Turnover 12M], DATEADD(Calendrier[Date], -12, MONTH))
+		formatString: 0.0 %
+		displayFolder: 2. Attrition
+		lineageTag: cd79ce2c-cde6-55d3-a8c2-c5d713970fd8
+
+	measure 'Évolution turnover (pts)' =
+			VAR a = [Turnover 12M]
+			VAR b = [Turnover 12M N-1]
+			RETURN
+			    IF(NOT ISBLANK(a) && NOT ISBLANK(b), (a - b) * 100)
+		formatString: +0.0 "pts";-0.0 "pts";0.0 "pts"
+		displayFolder: 2. Attrition
+		lineageTag: d63ff1ed-562d-567d-9682-3ae0dcd76dd8
+
+	measure '% Départs avant 1 an' =
+			DIVIDE(
+			    CALCULATE([Départs 12M], Employes[Ancienneté] < 1),
+			    [Départs 12M]
+			)
+		formatString: 0.0 %
+		displayFolder: 2. Attrition
+		lineageTag: 2aa26d60-fe88-5c22-9b39-b9f617cb1732
+
+	measure 'Couleur turnover' =
+			VAR t = [Turnover 12M]
+			RETURN
+			    SWITCH(TRUE(), ISBLANK(t), BLANK(), t >= 0.18, "#FB7185", t >= 0.13, "#FBBF24", "#2DD4BF")
+		isHidden
+		displayFolder: 2. Attrition
+		lineageTag: eeca61ab-cff8-55a6-b4bc-3648dcbc3a6d
+
+	measure 'Risque de départ' = AVERAGE(Employes[ScoreRisque])
+		formatString: 0 %
+		displayFolder: 3. Prédiction & rétention
+		lineageTag: bbff0a6b-3fc5-5de7-8202-da0dc8360a01
+
+	measure 'Salariés à risque élevé' = CALCULATE(COUNTROWS(Employes), Employes[ScoreRisque] >= 0.5)
+		formatString: #,0
+		displayFolder: 3. Prédiction & rétention
+		lineageTag: 452a0132-7d45-53eb-91fb-93794ed20b23
+
+	measure 'Départs attendus 12M' = SUM(Employes[ScoreRisque])
+		formatString: #,0
+		displayFolder: 3. Prédiction & rétention
+		lineageTag: e745cb53-ad3b-5c6a-bc89-ea0f1c70e61d
+
+	measure 'Coût de remplacement' =
+			SUMX(
+			    Employes,
+			    Employes[SalaireAnnuel] * IF(Employes[NiveauOrdre] >= 3, 0.75, 0.4)
+			)
+		formatString: #,0 €
+		displayFolder: 3. Prédiction & rétention
+		lineageTag: 2c02f85d-9354-5645-9d77-02e2a40319f2
+
+	measure 'Coût attendu des départs' =
+			SUMX(
+			    FILTER(Employes, NOT ISBLANK(Employes[ScoreRisque])),
+			    Employes[ScoreRisque] * Employes[SalaireAnnuel] * IF(Employes[NiveauOrdre] >= 3, 0.75, 0.4)
+			)
+		formatString: #,0 €
+		displayFolder: 3. Prédiction & rétention
+		lineageTag: ed06bfdb-c574-5500-898f-e54e258499de
+
+	measure 'Départs évités' = [Départs attendus 12M] * [Valeur Réduction du turnover]
+		formatString: #,0
+		displayFolder: 3. Prédiction & rétention
+		lineageTag: 85026cf0-3136-544f-9620-7032df89f487
+
+	measure 'Économies potentielles' = [Coût attendu des départs] * [Valeur Réduction du turnover]
+		formatString: #,0 €
+		displayFolder: 3. Prédiction & rétention
+		lineageTag: b81a1bf9-a425-519a-8485-40c0884365d2
+
+	measure 'Couleur risque' =
+			VAR r = [Risque de départ]
+			RETURN
+			    SWITCH(TRUE(), ISBLANK(r), BLANK(), r >= 0.5, "#9F1239", r >= 0.25, "#92400E", "#134E4A")
+		isHidden
+		displayFolder: 3. Prédiction & rétention
+		lineageTag: a0f46aed-b8eb-5e7f-b0fc-128b023c567e
+
+	measure 'Salariés évalués' =
+			VAR an = CALCULATE(MAX(Evaluations[Annee]), REMOVEFILTERS(Evaluations[Performance], Evaluations[OrdrePerformance], Evaluations[Potentiel], Evaluations[OrdrePotentiel], Evaluations[Profil eNPS]))
+			RETURN
+			    CALCULATE(COUNTROWS(Evaluations), Evaluations[Annee] = an)
+		formatString: #,0
+		displayFolder: 4. Talents
+		lineageTag: 5ccb1f2f-c0fe-5173-941d-a2ee18a1be3b
+
+	measure 'Part des talents' =
+			DIVIDE(
+			    [Salariés évalués],
+			    CALCULATE(
+			        [Salariés évalués],
+			        REMOVEFILTERS(Evaluations[Performance], Evaluations[OrdrePerformance], Evaluations[Potentiel], Evaluations[OrdrePotentiel])
+			    )
+			)
+		formatString: 0.0 %
+		displayFolder: 4. Talents
+		lineageTag: 51386823-3f63-590c-9631-95546d64e4f6
+
+	measure 'Part des Étoiles' =
+			CALCULATE(
+			    [Part des talents],
+			    Evaluations[Performance] = "Performance élevée",
+			    Evaluations[Potentiel] = "Potentiel élevé"
+			)
+		formatString: 0.0 %
+		displayFolder: 4. Talents
+		lineageTag: 3cfaa3d2-ab55-55f7-b274-6314939da7fa
+
+	measure 'Case 9-Box' =
+			VAR perf = SELECTEDVALUE(Evaluations[OrdrePerformance])
+			VAR pot = SELECTEDVALUE(Evaluations[OrdrePotentiel])
+			VAR libelle =
+			    SWITCH(
+			        pot * 10 + perf,
+			        13, "★ Étoiles",
+			        12, "Futurs leaders",
+			        11, "Énigmes",
+			        23, "Piliers performants",
+			        22, "Contributeurs clés",
+			        21, "À accompagner",
+			        33, "Experts",
+			        32, "Contributeurs fiables",
+			        31, "Sous-performance"
+			    )
+			VAR n = [Salariés évalués]
+			RETURN
+			    IF(
+			        NOT ISBLANK(perf) && NOT ISBLANK(pot),
+			        libelle & "  ·  " & FORMAT(COALESCE(n, 0), "#,0") & " (" & FORMAT(COALESCE([Part des talents], 0), "0 %") & ")"
+			    )
+		displayFolder: 4. Talents
+		lineageTag: cdaa82af-b403-58fb-9bea-3511a1518d1d
+
+	measure 'Couleur 9-Box' =
+			VAR perf = SELECTEDVALUE(Evaluations[OrdrePerformance])
+			VAR pot = SELECTEDVALUE(Evaluations[OrdrePotentiel])
+			RETURN
+			    SWITCH(
+			        pot * 10 + perf,
+			        13, "#0F766E", 12, "#115E59", 23, "#115E59",
+			        11, "#854D0E", 22, "#334155", 33, "#334155",
+			        21, "#7C2D12", 32, "#7C2D12", 31, "#881337"
+			    )
+		isHidden
+		displayFolder: 4. Talents
+		lineageTag: 7d021214-e8df-5c33-9544-6011f2bf6b3d
+
+	measure eNPS =
+			VAR an = CALCULATE(MAX(Evaluations[Annee]), REMOVEFILTERS(Evaluations[Performance], Evaluations[OrdrePerformance], Evaluations[Potentiel], Evaluations[OrdrePotentiel], Evaluations[Profil eNPS]))
+			VAR total = CALCULATE(COUNTROWS(Evaluations), Evaluations[Annee] = an)
+			VAR promo = CALCULATE(COUNTROWS(Evaluations), Evaluations[Annee] = an, Evaluations[Recommandation] >= 9)
+			VAR detr = CALCULATE(COUNTROWS(Evaluations), Evaluations[Annee] = an, Evaluations[Recommandation] <= 6)
+			RETURN
+			    IF(total > 0, (promo - detr) / total * 100)
+		formatString: +0;-0;0
+		displayFolder: 4. Talents
+		lineageTag: 3e9b0337-f311-52f6-b3c3-97b71fabd4c7
+
+	measure 'Engagement moyen' =
+			VAR an = CALCULATE(MAX(Evaluations[Annee]), REMOVEFILTERS(Evaluations[Performance], Evaluations[OrdrePerformance], Evaluations[Potentiel], Evaluations[OrdrePotentiel], Evaluations[Profil eNPS]))
+			RETURN
+			    CALCULATE(AVERAGE(Evaluations[NoteEngagement]), Evaluations[Annee] = an)
+		formatString: 0.00 "/ 5"
+		displayFolder: 4. Talents
+		lineageTag: ddc45a30-1b10-5c8e-b4cd-c61b871275f9
+
+	measure 'Performance moyenne' =
+			VAR an = CALCULATE(MAX(Evaluations[Annee]), REMOVEFILTERS(Evaluations[Performance], Evaluations[OrdrePerformance], Evaluations[Potentiel], Evaluations[OrdrePotentiel], Evaluations[Profil eNPS]))
+			RETURN
+			    CALCULATE(AVERAGE(Evaluations[NotePerformance]), Evaluations[Annee] = an)
+		formatString: 0.00 "/ 5"
+		displayFolder: 4. Talents
+		lineageTag: 323d4e23-61ba-5781-967f-353c9ec50d2c
+
+	measure 'Note de performance' = AVERAGE(Evaluations[NotePerformance])
+		formatString: 0.00
+		displayFolder: 4. Talents
+		lineageTag: b758dca6-211a-5a4f-b2af-d89c21ef0756
+
+	measure 'Note de potentiel' = AVERAGE(Evaluations[NotePotentiel])
+		formatString: 0.00
+		displayFolder: 4. Talents
+		lineageTag: a6c12d46-043f-5103-b684-20d7244a7866
+
+	measure 'Note d''engagement' = AVERAGE(Evaluations[NoteEngagement])
+		formatString: 0.00
+		displayFolder: 4. Talents
+		lineageTag: a1574c20-553b-59b5-a586-107947009fd7
+
+	measure 'Salaire moyen' =
+			VAR d = [Date de référence]
+			RETURN
+			    AVERAGEX(
+			        FILTER(
+			            Employes,
+			            Employes[Contrat] <> "Alternance"
+			                && Employes[DateEmbauche] <= d
+			                && ( ISBLANK(Employes[DateDepart]) || Employes[DateDepart] > d )
+			        ),
+			        Employes[SalaireAnnuel]
+			    )
+		formatString: #,0 €
+		displayFolder: 5. Équité & diversité
+		lineageTag: 25ba434f-c139-595c-a9f8-b6280e725d85
+
+	measure 'Masse salariale' =
+			VAR d = [Date de référence]
+			RETURN
+			    SUMX(FILTER(
+			        Employes,
+			        Employes[DateEmbauche] <= d
+			            && ( ISBLANK(Employes[DateDepart]) || Employes[DateDepart] > d )
+			    ), Employes[SalaireAnnuel])
+		formatString: #,0 €
+		displayFolder: 5. Équité & diversité
+		lineageTag: 43096318-7367-500a-b9e2-4f6bc46b3980
+
+	measure 'Écart salarial H/F' =
+			VAR h = CALCULATE([Salaire moyen], Employes[Genre] = "Homme")
+			VAR f = CALCULATE([Salaire moyen], Employes[Genre] = "Femme")
+			RETURN
+			    DIVIDE(h - f, h)
+		formatString: 0.0 %
+		displayFolder: 5. Équité & diversité
+		lineageTag: 21e080cd-488c-5dce-a8f4-d52a134d1fb0
+
+	measure 'Écart salarial à niveau égal' =
+			AVERAGEX(
+			    VALUES(Employes[Niveau]),
+			    CALCULATE([Écart salarial H/F])
+			)
+		formatString: 0.0 %
+		displayFolder: 5. Équité & diversité
+		lineageTag: d99453d3-da20-538d-8bdd-f159c297a6b0
+
+	measure '% Femmes managers' =
+			DIVIDE(
+			    CALCULATE([Effectif femmes], Employes[NiveauOrdre] >= 4),
+			    CALCULATE([Effectif], Employes[NiveauOrdre] >= 4)
+			)
+		formatString: 0.0 %
+		displayFolder: 5. Équité & diversité
+		lineageTag: 7332f67d-632b-59d0-8401-c9de5e726e91
+
+	measure 'Objectif femmes managers' = 0.4
+		formatString: 0.0 %
+		displayFolder: 5. Équité & diversité
+		lineageTag: e1b1b66b-2a86-597e-9b43-5f82a2465e7f
+
+	measure Zéro = 0
+		formatString: 0.0 %
+		isHidden
+		displayFolder: 5. Équité & diversité
+		lineageTag: 28656e8c-9640-5ad4-b506-05a283eecc8b
+
+	measure 'Cent pour cent' = 1
+		formatString: 0.0 %
+		isHidden
+		displayFolder: 5. Équité & diversité
+		lineageTag: d7e1e814-13c0-5cde-bf8b-d0e67cc41272
+
+	measure 'Jours d''absence' = SUM(Absences[Jours])
+		formatString: #,0
+		displayFolder: 6. Absences & formation
+		lineageTag: a87076df-0570-5ce3-907c-9a9fe2f11280
+
+	measure Absentéisme =
+			VAR dlast = [Dernière date de données]
+			VAR jours = CALCULATE(SUM(Calendrier[JourOuvre]), KEEPFILTERS(Calendrier[Date] <= dlast))
+			RETURN
+			    DIVIDE([Jours d'absence], [Effectif moyen] * jours)
+		formatString: 0.0 %
+		displayFolder: 6. Absences & formation
+		lineageTag: b614b33c-819b-5eb2-a901-72ea14c2e028
+
+	measure 'Heures de formation' = SUM(Formations[Heures])
+		formatString: #,0
+		displayFolder: 6. Absences & formation
+		lineageTag: 7861a892-0ed4-5c96-bff0-81e2b0855347
+
+	measure 'Heures de formation par salarié' =
+			VAR mois = COUNTROWS(FILTER(VALUES(Calendrier[CleAnneeMois]), NOT ISBLANK([Effectif])))
+			RETURN
+			    DIVIDE([Heures de formation], [Effectif moyen]) / DIVIDE(mois, 12)
+		formatString: 0.0 "h / an"
+		displayFolder: 6. Absences & formation
+		lineageTag: 1b312c0f-a4f5-54e0-8226-830a69d64614
+
+	measure 'Budget formation' = SUM(Formations[Cout])
+		formatString: #,0 €
+		displayFolder: 6. Absences & formation
+		lineageTag: 20add5c4-2252-5101-8226-901c495f4555
+
+	measure 'Satisfaction formation' = AVERAGE(Formations[Satisfaction])
+		formatString: 0.0 "/ 5"
+		displayFolder: 6. Absences & formation
+		lineageTag: 05d45d04-a02a-5aa0-b1a6-be6936bc72c9
+
+	measure 'Sessions de formation' = COUNTROWS(Formations)
+		formatString: #,0
+		displayFolder: 6. Absences & formation
+		lineageTag: 4d712155-da79-5683-84ca-9973df967f4e
+
+	measure 'Postes pourvus' = SUM(Recrutements[Embauches])
+		formatString: #,0
+		displayFolder: 7. Recrutement
+		lineageTag: c21ffbb6-5f69-5b0b-89d4-899f65f004eb
+
+	measure 'Délai moyen de recrutement' = AVERAGE(Recrutements[DelaiJours])
+		formatString: 0 "j"
+		displayFolder: 7. Recrutement
+		lineageTag: 046b9418-621d-5e59-897e-037d8fcca1be
+
+	measure 'Coût par recrutement' = DIVIDE(SUM(Recrutements[CoutRecrutement]), [Postes pourvus])
+		formatString: #,0 €
+		displayFolder: 7. Recrutement
+		lineageTag: 896cd6aa-72d8-57d1-bf7a-e78716c73a41
+
+	measure Candidatures = SUM(Recrutements[Candidats])
+		formatString: #,0
+		displayFolder: 7. Recrutement
+		lineageTag: 2c755e78-ad72-52e0-a9d3-0e11be7ed945
+
+	measure 'Taux de conversion' = DIVIDE([Postes pourvus], [Candidatures])
+		formatString: 0.0 %
+		displayFolder: 7. Recrutement
+		lineageTag: d07e6fa5-ba39-5f44-acb6-b88e638d2e15
+
+	measure 'Taux d''acceptation des offres' = DIVIDE([Postes pourvus], SUM(Recrutements[Offres]))
+		formatString: 0.0 %
+		displayFolder: 7. Recrutement
+		lineageTag: 253ff979-e7e4-5767-893c-8bbdf716d732
+
+	measure 'Volume par étape' =
+			SWITCH(
+			    SELECTEDVALUE('Étapes recrutement'[Ordre]),
+			    1, SUM(Recrutements[Candidats]),
+			    2, SUM(Recrutements[Preselectionnes]),
+			    3, SUM(Recrutements[Entretiens]),
+			    4, SUM(Recrutements[Offres]),
+			    5, SUM(Recrutements[Embauches])
+			)
+		formatString: #,0
+		displayFolder: 7. Recrutement
+		lineageTag: a41ae7b1-6968-5697-90b5-f8760101399d
+
+	measure Salarié = SELECTEDVALUE(Employes[NomComplet], "Sélectionnez un salarié")
+		displayFolder: 8. Fiche salarié
+		lineageTag: cb12dd60-e00c-542e-b99d-6a54bab95ff8
+
+	measure 'Poste du salarié' = SELECTEDVALUE(Employes[Poste], "—")
+		displayFolder: 8. Fiche salarié
+		lineageTag: 1c58667d-0a9c-50ca-9dad-550082b95170
+
+	measure 'Département du salarié' = SELECTEDVALUE(Departements[Departement], "—")
+		displayFolder: 8. Fiche salarié
+		lineageTag: ce4b184f-cd29-5b93-84cb-681e9bdebac7
+
+	measure 'Ancienneté du salarié' = MAX(Employes[Ancienneté])
+		formatString: 0.0 "ans"
+		displayFolder: 8. Fiche salarié
+		lineageTag: d3ecb166-5bb0-5f4d-826e-0be0343cdda9
+
+	measure 'Salaire du salarié' = MAX(Employes[SalaireAnnuel])
+		formatString: #,0 €
+		displayFolder: 8. Fiche salarié
+		lineageTag: 04abaa45-8415-55a0-adb3-0df90f744b60
+
+	measure 'Compa-ratio du salarié' = MAX(Employes[CompaRatio])
+		formatString: 0.00
+		displayFolder: 8. Fiche salarié
+		lineageTag: e2bebbd6-56fe-537a-888b-707b27e261df
+
+	measure 'Statut du salarié' =
+			VAR s = SELECTEDVALUE(Employes[Statut])
+			VAR motif = SELECTEDVALUE(Employes[MotifDepart])
+			RETURN
+			    IF(s = "Parti", "Parti · " & motif, s)
+		displayFolder: 8. Fiche salarié
+		lineageTag: dcd24be0-8c6a-5d26-9a6a-10e9cd713f6f
+
+	column Ligne
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c999a79f-dd38-560a-a6f6-70174cf46834
+		summarizeBy: none
+		sourceColumn: [Ligne]
+
+		annotation SummarizationSetBy = User
+
+	partition _Mesures = calculated
+		mode: import
+		source = ROW("Ligne", 0)
+

@@ -1,0 +1,28 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["Employes","Departements","Sites","Evaluations","Absences","Formations","Recrutements","DossierDonnees"]
+
+ref table _Mesures
+ref table Employes
+ref table Departements
+ref table Sites
+ref table Evaluations
+ref table Absences
+ref table Formations
+ref table Recrutements
+ref table Calendrier
+ref table 'Réduction du turnover'
+ref table 'Étapes recrutement'
+
+ref cultureInfo fr-FR
+

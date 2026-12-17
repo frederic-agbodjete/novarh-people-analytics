@@ -1,0 +1,5 @@
+expression DossierDonnees = "C:\Users\pc\Documents\NovaRH\Donnees\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 39e6218b-a6f6-5952-9b02-5a256230efa3
+
+	annotation PBI_ResultType = Text
+

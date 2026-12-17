@@ -1,0 +1,87 @@
+table Formations
+	lineageTag: 20a7a3dd-7e1d-5181-8662-7620963b1166
+
+	column FormationID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: de9dd734-2808-5f4e-8abe-d6abc7f25dd5
+		summarizeBy: none
+		sourceColumn: FormationID
+
+		annotation SummarizationSetBy = User
+
+	column EmployeID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8a12f853-c178-5ddd-b917-b9b37889b66d
+		summarizeBy: none
+		sourceColumn: EmployeID
+
+		annotation SummarizationSetBy = User
+
+	column Date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a389dbda-da5f-5cae-a4d5-1c454a59f074
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Formation
+		dataType: string
+		lineageTag: b5b659f9-923d-51c7-9ea6-5d43fe9a8845
+		summarizeBy: none
+		sourceColumn: Formation
+
+		annotation SummarizationSetBy = User
+
+	column Categorie
+		dataType: string
+		lineageTag: b5334571-80f1-5f1a-9493-e2fb50f08a6b
+		summarizeBy: none
+		sourceColumn: Categorie
+
+		annotation SummarizationSetBy = User
+
+	column Heures
+		dataType: int64
+		formatString: 0
+		lineageTag: 0738fb18-6a4e-545d-a54b-fb40c3c3fddb
+		summarizeBy: sum
+		sourceColumn: Heures
+
+		annotation SummarizationSetBy = User
+
+	column Cout
+		dataType: double
+		formatString: #,0 €
+		lineageTag: c0b45aeb-46b2-5cdd-8b36-0b1a3e62f20f
+		summarizeBy: sum
+		sourceColumn: Cout
+
+		annotation SummarizationSetBy = User
+
+	column Satisfaction
+		dataType: double
+		formatString: 0.0
+		lineageTag: b56f207d-2281-5bb3-ab14-d88b83d83a86
+		summarizeBy: none
+		sourceColumn: Satisfaction
+
+		annotation SummarizationSetBy = User
+
+	partition Formations = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "formations.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"FormationID", Int64.Type}, {"EmployeID", Int64.Type}, {"Date", type date}, {"Formation", type text}, {"Categorie", type text}, {"Heures", Int64.Type}, {"Cout", type number}, {"Satisfaction", type number}}, "en-US")
+				in
+				    Types
+

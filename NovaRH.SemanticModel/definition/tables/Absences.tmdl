@@ -1,0 +1,61 @@
+table Absences
+	lineageTag: 8dcb6e09-1fcd-5a45-a4c5-3661253ffbe8
+
+	column AbsenceID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2f81a150-91e7-550e-9816-eeb8a442d1e5
+		summarizeBy: none
+		sourceColumn: AbsenceID
+
+		annotation SummarizationSetBy = User
+
+	column EmployeID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1bf6e078-a8b1-5bb2-b187-c242f80bf933
+		summarizeBy: none
+		sourceColumn: EmployeID
+
+		annotation SummarizationSetBy = User
+
+	column Date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 98a71a3b-ac2c-53da-902a-a16b5bc6832b
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TypeAbsence
+		dataType: string
+		lineageTag: df803a60-a92c-58fa-8c5e-1564232f7d4f
+		summarizeBy: none
+		sourceColumn: TypeAbsence
+
+		annotation SummarizationSetBy = User
+
+	column Jours
+		dataType: int64
+		formatString: 0
+		lineageTag: 6dc3f395-a8e7-58d6-a6f9-68be9c02d68a
+		summarizeBy: sum
+		sourceColumn: Jours
+
+		annotation SummarizationSetBy = User
+
+	partition Absences = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "absences.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"AbsenceID", Int64.Type}, {"EmployeID", Int64.Type}, {"Date", type date}, {"TypeAbsence", type text}, {"Jours", Int64.Type}}, "en-US")
+				in
+				    Types
+

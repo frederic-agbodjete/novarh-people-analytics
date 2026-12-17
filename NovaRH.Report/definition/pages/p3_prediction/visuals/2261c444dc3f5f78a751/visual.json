@@ -1,0 +1,177 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "2261c444dc3f5f78a751",
+  "position": {
+    "x": 592,
+    "y": 438,
+    "z": 1900,
+    "height": 270,
+    "width": 668,
+    "tabOrder": 1900
+  },
+  "visual": {
+    "visualType": "keyDriversVisual",
+    "query": {
+      "queryState": {
+        "ExplainBy": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Employes"
+                    }
+                  },
+                  "Property": "Engagement"
+                }
+              },
+              "queryRef": "Employes.Engagement",
+              "nativeQueryRef": "Engagement"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Employes"
+                    }
+                  },
+                  "Property": "CompaRatio"
+                }
+              },
+              "queryRef": "Employes.CompaRatio",
+              "nativeQueryRef": "CompaRatio"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Employes"
+                    }
+                  },
+                  "Property": "Télétravail"
+                }
+              },
+              "queryRef": "Employes.Télétravail",
+              "nativeQueryRef": "Télétravail"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Employes"
+                    }
+                  },
+                  "Property": "HeuresSupMois"
+                }
+              },
+              "queryRef": "Employes.HeuresSupMois",
+              "nativeQueryRef": "HeuresSupMois"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Employes"
+                    }
+                  },
+                  "Property": "DistanceKm"
+                }
+              },
+              "queryRef": "Employes.DistanceKm",
+              "nativeQueryRef": "DistanceKm"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Employes"
+                    }
+                  },
+                  "Property": "Contrat"
+                }
+              },
+              "queryRef": "Employes.Contrat",
+              "nativeQueryRef": "Contrat"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Departements"
+                    }
+                  },
+                  "Property": "Departement"
+                }
+              },
+              "queryRef": "Departements.Departement",
+              "nativeQueryRef": "Departement"
+            }
+          ]
+        },
+        "Target": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Employes"
+                    }
+                  },
+                  "Property": "Statut"
+                }
+              },
+              "queryRef": "Employes.Statut",
+              "nativeQueryRef": "Statut"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "keyDrivers": [
+        {
+          "properties": {
+            "targetValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Parti'''"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Facteurs d''influence : qu''est-ce qui fait partir les salariés ?'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1384.5469903652827,
+            "y": 407.77942254394611
+          },
+          "nodeIndex": "_Mesures",
+          "nodeLineageTag": "99c2cf6d-ecce-5ddd-a1e3-ef88d8588737",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 512.3826445492291
+          },
+          "nodeIndex": "Absences",
+          "nodeLineageTag": "8dcb6e09-1fcd-5a45-a4c5-3661253ffbe8",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.41862935754938,
+            "y": 439.99542475403155
+          },
+          "nodeIndex": "Calendrier",
+          "nodeLineageTag": "3eeb0c88-d62e-5e41-84e3-22956e929e9e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1150.5469903652827,
+            "y": -50
+          },
+          "nodeIndex": "Departements",
+          "nodeLineageTag": "7899ef93-be95-5613-9f92-ada76f6a7fdc",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 624.942304786263,
+            "y": 399.71715592485452
+          },
+          "nodeIndex": "Employes",
+          "nodeLineageTag": "73f686df-07d6-5169-a58f-03d517f8248a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1668.5469903652827,
+            "y": 493.77942254394611
+          },
+          "nodeIndex": "Étapes recrutement",
+          "nodeLineageTag": "2a87263e-ce9f-5d47-9abe-02356973499a",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 326.91520880390215,
+            "y": 765.55884508789222
+          },
+          "nodeIndex": "Evaluations",
+          "nodeLineageTag": "c32de987-0dcb-5434-b8ee-2a54795b219d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 341.24740484237049,
+            "y": 74.171475178776745
+          },
+          "nodeIndex": "Formations",
+          "nodeLineageTag": "20a7a3dd-7e1d-5181-8662-7620963b1166",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 910.47007350931233,
+            "y": 153.44407433929211
+          },
+          "nodeIndex": "Recrutements",
+          "nodeLineageTag": "604c6e1c-cb48-54f5-9c72-2721e23b31a2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1952.5469903652827,
+            "y": 445.77942254394611
+          },
+          "nodeIndex": "Réduction du turnover",
+          "nodeLineageTag": "db0f79e5-7d94-54b9-9333-27c0849cf733",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1043.2327674445319,
+            "y": 506.72464330330354
+          },
+          "nodeIndex": "Sites",
+          "nodeLineageTag": "35852abb-904e-506c-8cb1-dcb97f529dab",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

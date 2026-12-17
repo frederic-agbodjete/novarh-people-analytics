@@ -1,0 +1,130 @@
+table Evaluations
+	lineageTag: c32de987-0dcb-5434-b8ee-2a54795b219d
+
+	column EvaluationID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f5aa2a1a-9f41-5641-b72f-8f3895b2ea66
+		summarizeBy: none
+		sourceColumn: EvaluationID
+
+		annotation SummarizationSetBy = User
+
+	column EmployeID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3fbbae17-d791-584a-a20c-ed2fce09ca41
+		summarizeBy: none
+		sourceColumn: EmployeID
+
+		annotation SummarizationSetBy = User
+
+	column DateEvaluation
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 74919132-1898-595f-a0ef-503fd79da74d
+		summarizeBy: none
+		sourceColumn: DateEvaluation
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 834fd343-ef89-5890-822f-806f9cbe927b
+		summarizeBy: none
+		sourceColumn: Annee
+
+		annotation SummarizationSetBy = User
+
+	column NotePerformance
+		dataType: double
+		formatString: 0.00
+		lineageTag: d0f83e39-12b6-5132-b7be-cffc77e369b0
+		summarizeBy: none
+		sourceColumn: NotePerformance
+
+		annotation SummarizationSetBy = User
+
+	column NotePotentiel
+		dataType: double
+		formatString: 0.00
+		lineageTag: 842f123b-7809-5def-9e84-dca415a9b1b9
+		summarizeBy: none
+		sourceColumn: NotePotentiel
+
+		annotation SummarizationSetBy = User
+
+	column NoteEngagement
+		dataType: double
+		formatString: 0.00
+		lineageTag: 95e149de-64ac-5c70-855c-d4e929be5b6c
+		summarizeBy: none
+		sourceColumn: NoteEngagement
+
+		annotation SummarizationSetBy = User
+
+	column Recommandation
+		dataType: int64
+		formatString: 0
+		lineageTag: 84ccd196-994a-5ac7-80d3-4864cccb77b1
+		summarizeBy: none
+		sourceColumn: Recommandation
+
+		annotation SummarizationSetBy = User
+
+	column Performance = SWITCH(TRUE(), Evaluations[NotePerformance] >= 3.8, "Performance élevée", Evaluations[NotePerformance] >= 2.8, "Performance moyenne", "Performance faible")
+		dataType: string
+		lineageTag: 6d848604-1654-58b4-b2e1-2b3606488fec
+		summarizeBy: none
+		sortByColumn: OrdrePerformance
+
+		annotation SummarizationSetBy = User
+
+	column OrdrePerformance = SWITCH(TRUE(), Evaluations[NotePerformance] >= 3.8, 3, Evaluations[NotePerformance] >= 2.8, 2, 1)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 518b7a0d-7559-5760-9d26-3a32fed17fcb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Potentiel = SWITCH(TRUE(), Evaluations[NotePotentiel] >= 3.6, "Potentiel élevé", Evaluations[NotePotentiel] >= 2.6, "Potentiel moyen", "Potentiel faible")
+		dataType: string
+		lineageTag: 2b902d75-5179-5f04-a59f-94340aad8b00
+		summarizeBy: none
+		sortByColumn: OrdrePotentiel
+
+		annotation SummarizationSetBy = User
+
+	column OrdrePotentiel = SWITCH(TRUE(), Evaluations[NotePotentiel] >= 3.6, 1, Evaluations[NotePotentiel] >= 2.6, 2, 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 032c77c8-dfaa-535a-b91a-5c0ddd83786b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Profil eNPS' = SWITCH(TRUE(), Evaluations[Recommandation] >= 9, "Promoteur", Evaluations[Recommandation] >= 7, "Passif", "Détracteur")
+		dataType: string
+		lineageTag: 87bffc87-141b-5135-9ba9-6caf84109386
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Evaluations = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "evaluations.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"EvaluationID", Int64.Type}, {"EmployeID", Int64.Type}, {"DateEvaluation", type date}, {"Annee", Int64.Type}, {"NotePerformance", type number}, {"NotePotentiel", type number}, {"NoteEngagement", type number}, {"Recommandation", Int64.Type}}, "en-US")
+				in
+				    Types
+

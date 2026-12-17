@@ -1,0 +1,20 @@
+table 'Réduction du turnover'
+	lineageTag: db0f79e5-7d94-54b9-9333-27c0849cf733
+
+	measure 'Valeur Réduction du turnover' = SELECTEDVALUE('Réduction du turnover'[Réduction du turnover], 0.2)
+		formatString: 0 %
+		lineageTag: c289ec47-9351-56fc-a998-78509543b5bb
+
+	column 'Réduction du turnover'
+		dataType: double
+		formatString: 0 %
+		lineageTag: 07a51c13-fc0f-5479-bc8b-149880707124
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Réduction du turnover' = calculated
+		mode: import
+		source = GENERATESERIES(0, 0.5, 0.05)
+
