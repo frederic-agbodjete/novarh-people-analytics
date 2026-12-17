@@ -92,7 +92,7 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:14px;text-align:cen
 <p class="lead">NovaRH est un outil de People Analytics que j'ai construit de bout en bout : je simule les données en Python, je les modélise dans Power BI et je les transforme en un rapport qui répond à trois questions : combien coûtent les départs, qui risque de partir et pourquoi.</p>
 <div class="ctas"><a class="btn p" href="#rapport">Voir le rapport</a><a class="btn lien" data-k="github" href="#">Code sur GitHub</a><a class="btn lien" data-k="linkedin" href="#">LinkedIn</a></div>
 </div>
-<div class="shot"><img src="img/1_synthese.webp" width="906" height="507" alt="Page Vue d'ensemble du rapport NovaRH : 1 690 salariés, turnover 13,2 %, absentéisme 4,8 %, évolution de l'effectif et flux mensuels"></div>
+<div class="shot"><img src="img/1_synthese.webp" width="1382" height="744" alt="Page Vue d'ensemble du rapport NovaRH : 1 690 salariés, turnover 13,2 %, absentéisme 4,8 %, évolution de l'effectif et flux mensuels"></div>
 </div></header>
 
 <section class="stats band" aria-label="Le projet en chiffres"><div class="in">
@@ -219,7 +219,9 @@ const PAGES = [
   {t:"Prédiction", i:"3_prediction", h:"Anticiper et chiffrer les départs", l:["Score de risque à 12 mois pour chaque salarié","Coût attendu des départs : environ 5 M€","Simulateur : −20 % de turnover = 952 K€ économisés"]},
   {t:"Talents", i:"4_talents", h:"Performance, potentiel et engagement", l:["Matrice 9-Box colorée par mesure DAX","eNPS de −33 à −17 entre la première et la dernière campagne","Engagement moyen par département"]},
   {t:"Équité", i:"5_equite", h:"Diversité et égalité", l:["Pyramide des âges par genre","Écart salarial brut de 8,6 %, et de 3,8 % à niveau égal","29 % de femmes managers pour un objectif de 40 %"]},
-  {t:"Recrutement", i:"6_recrutement", h:"Recrutement et formation", l:["Entonnoir de 132 000 candidatures pour 2 562 postes pourvus","Cooptation : 38 jours de délai contre 75 via les écoles","19,4 heures de formation par salarié et par an"]}
+  {t:"Recrutement", i:"6_recrutement", h:"Recrutement et formation", l:["Entonnoir de 132 000 candidatures pour 2 562 postes pourvus","Cooptation : 38 jours de délai contre 75 via les écoles","19,4 heures de formation par salarié et par an"]},
+  {t:"Modèle", i:"7_modele", h:"Le modèle de données", l:["Schéma en étoile : Employés au centre, 4 tables de faits autour","Calendrier, départements et sites partagés par toutes les analyses","2 relations inactives activées à la demande avec USERELATIONSHIP"]},
+  {t:"DAX", i:"8_dax", h:"Exemple de mesure DAX", l:["Effectif moyen sur les 12 dernières fins de mois","GENERATESERIES et EOMONTH pour construire les dates","Base du calcul du turnover glissant sur 12 mois"]}
 ];
 
 const $ = id => document.getElementById(id);
@@ -248,7 +250,7 @@ $("liste").addEventListener("click", ev => { const b = ev.target.closest("button
 function page(n) {
   const p = PAGES[n];
   for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-selected", b.dataset.n == n);
-  $("page").innerHTML = `<div class="shot"><img src="img/${p.i}.webp" width="906" height="507" alt="Page ${esc(p.h)} du rapport NovaRH"></div>
+  $("page").innerHTML = `<div class="shot"><img src="img/${p.i}.webp" width="1382" height="744" alt="Page ${esc(p.h)} du rapport NovaRH"></div>
     <div><h3>${esc(p.h)}</h3><ul>${p.l.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
 }
 $("tabs").innerHTML = PAGES.map((p, n) => `<button type="button" role="tab" id="page-${n}" data-n="${n}">${esc(p.t)}</button>`).join("");

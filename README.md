@@ -4,7 +4,7 @@
 
 🌐 **Portfolio interactif :** https://frederic-agbodjete.github.io/projets/novarh/
 
-![Vue d'ensemble du rapport](captures/1_synthese.png)
+![Vue d'ensemble du rapport](captures/ecran/01_synthese.png)
 
 > Nova Industries est une entreprise **fictive**. Toutes les données sont générées par le simulateur de ce dépôt.
 
@@ -31,11 +31,13 @@ Une entreprise de 1 690 salariés perd 218 personnes par an. La direction RH veu
 
 | Attrition | Prédiction & rétention |
 |---|---|
-| ![Attrition](captures/2_attrition.png) | ![Prédiction](captures/3_prediction.png) |
+| ![Attrition](captures/ecran/02_attrition.png) | ![Prédiction](captures/ecran/03_prediction.png) |
 | **Talents & performance** | **Équité & diversité** |
-| ![Talents](captures/4_talents.png) | ![Équité](captures/5_equite.png) |
-| **Recrutement & formation** | |
-| ![Recrutement](captures/6_recrutement.png) | |
+| ![Talents](captures/ecran/04_talents.png) | ![Équité](captures/ecran/05_equite.png) |
+| **Recrutement & formation** | **Modèle de données (vue Modèle)** |
+| ![Recrutement](captures/ecran/06_recrutement.png) | ![Modèle de données](captures/ecran/08_modele.png) |
+| **Mesure DAX : effectif moyen 12 mois** | |
+| ![Mesure DAX](captures/ecran/07_dax.png) | |
 
 Une 7e page, la **fiche salarié**, s'ouvre par clic droit › Extraire sur n'importe quel salarié.
 
