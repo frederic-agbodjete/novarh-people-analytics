@@ -43,10 +43,10 @@ Une 7e page, la **fiche salarié**, s'ouvre par clic droit › Extraire sur n'im
 
 ## Principaux enseignements
 
-- 📉 Le turnover est passé de **22 %** (2018) à **13,2 %**, après un pic de « grande démission » en 2021-2022.
-- 💶 Un salaire sous le marché (compa-ratio ≤ 0,68) multiplie par **1,8** la probabilité de départ.
-- 🎯 Réduire le turnover de 20 % ferait économiser environ **952 K€ par an**.
-- 👩‍💼 La part de femmes passe de **41 %** chez les techniciens à **24 %** chez les directeurs.
+-  Le turnover est passé de **22 %** (2018) à **13,2 %**, après un pic de « grande démission » en 2021-2022.
+-  Un salaire sous le marché (compa-ratio ≤ 0,68) multiplie par **1,8** la probabilité de départ.
+-  Réduire le turnover de 20 % ferait économiser environ **952 K€ par an**.
+-  La part de femmes passe de **41 %** chez les techniciens à **24 %** chez les directeurs.
 - ⏱️ La cooptation recrute en **38 jours**, contre 75 jours via les écoles.
 
 ## Exemple de mesure DAX
